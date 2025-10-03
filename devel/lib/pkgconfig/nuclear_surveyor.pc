@@ -1,0 +1,8 @@
+prefix=/home/adityabharti/catkin_ws/devel
+
+Name: nuclear_surveyor
+Description: Description of nuclear_surveyor
+Version: 1.0.0
+Cflags: -I/home/adityabharti/catkin_ws/devel/include
+Libs: -L${prefix}/lib 
+Requires: actionlib actionlib_msgs geometry_msgs message_runtime nav_msgs roscpp rospy sensor_msgs std_msgs tf visualization_msgs

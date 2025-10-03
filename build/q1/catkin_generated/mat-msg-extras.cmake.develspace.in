@@ -1,0 +1,2 @@
+set(mat_MESSAGE_FILES "/home/adityabharti/catkin_ws/src/q1/msg/person.msg")
+set(mat_SERVICE_FILES "")

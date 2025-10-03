@@ -1,0 +1,31 @@
+# Goal - Mission parameters
+string survey_id                  # Unique mission identifier
+geometry_msgs/Polygon survey_area # Survey boundary polygon
+float32 max_exposure_limit        # Safety threshold (μSv)
+float32 survey_speed              # Robot speed during survey (m/s)
+bool return_on_hotspot            # Return immediately if critical hotspot found
+
+---
+
+# Result - Mission outcome
+bool survey_completed             # True if completed successfully
+bool aborted_due_to_exposure      # True if stopped due to radiation limits
+bool aborted_due_to_error         # True if stopped due to technical failure
+int32 waypoints_surveyed          # Number of points successfully surveyed
+float32 max_radiation_detected    # Highest dose rate found (μSv/h)
+float32 total_exposure_accumulated # Total dose absorbed during mission (μSv)
+geometry_msgs/Point[] hotspot_locations  # Coordinates of dangerous zones found
+float32 survey_duration           # Total mission time elapsed (seconds)
+string completion_report          # Detailed summary of mission
+
+---
+
+# Feedback - Real-time progress updates
+int32 waypoints_completed         # Number of points surveyed so far
+int32 waypoints_remaining         # Number of points left to survey
+geometry_msgs/Point current_location  # Current robot position
+float32 current_dose_rate         # Current radiation reading (μSv/h)
+float32 cumulative_exposure       # Total exposure accumulated so far (μSv)
+float32 progress_percentage       # Mission completion percentage (0-100%)
+string current_activity           # Current action: "navigating", "sampling", "avoiding_obstacle", "returning"
+float32 estimated_time_remaining  # Estimated minutes until completion
